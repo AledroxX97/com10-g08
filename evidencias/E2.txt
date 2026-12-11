@@ -1,0 +1,35 @@
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 18:30:25 -05
+admcom10@com10-g08:~$ getent group estudiantes docentes sudo svc_respaldo
+estudiantes:x:1001:admcom10
+docentes:x:1002:admcom10
+sudo:x:27:admcom10
+svc_respaldo:x:983:
+admcom10@com10-g08:~$ getent group g{01..15}
+g01:x:1003:est.perez,est.gomez
+g02:x:1004:
+g03:x:1005:
+g04:x:1006:
+g05:x:1007:
+g06:x:1008:
+g07:x:1009:
+g08:x:1010:
+g09:x:1011:
+g10:x:1012:
+g11:x:1013:
+g12:x:1014:
+g13:x:1015:
+g14:x:1016:
+g15:x:1017:
+admcom10@com10-g08:~$ id admcom10
+uid=1000(admcom10) gid=1000(admcom10) groups=1000(admcom10),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),101(lxd),1001(estudiantes),1002(docentes)
+admcom10@com10-g08:~$ id doc.lopez
+uid=1001(doc.lopez) gid=1002(docentes) groups=1002(docentes)
+admcom10@com10-g08:~$ id est.perez
+uid=1002(est.perez) gid=1001(estudiantes) groups=1001(estudiantes),1003(g01)
+admcom10@com10-g08:~$ id est.gomez
+uid=1003(est.gomez) gid=1001(estudiantes) groups=1001(estudiantes),1003(g01)
+admcom10@com10-g08:~$ id svc_respaldo
+uid=999(svc_respaldo) gid=983(svc_respaldo) groups=983(svc_respaldo)

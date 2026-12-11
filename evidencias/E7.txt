@@ -1,0 +1,95 @@
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:30:30 -05
+admcom10@com10-g08:~$ sudo bash /usr/local/sbin/respaldo.sh
+Copia creada: /srv/respaldo/respaldo_20261210_193035.tar.gz
+admcom10@com10-g08:~$ sudo ls -lh /srv/respaldo
+total 24K
+drwx------ 2 root root 16K Oct 16 21:07 lost+found
+-rw------- 1 root root 5.1K Dec 11 00:30 respaldo_20261210_193035.tar.gz
+admcom10@com10-g08:~$ sudo tail -n 15 /var/log/respaldo.log
+===== jue 10 dic 2026 19:30:35 -05 =====
+Servidor: com10-g08
+Copia creada: /srv/respaldo/respaldo_20261210_193035.tar.gz
+Respaldo completado correctamente
+admcom10@com10-g08:~$ sudo mkdir -p /tmp/restaurar
+admcom10@com10-g08:~$ sudo chmod 700 /tmp/restaurar
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:32:30 -05
+admcom10@com10-g08:~$ sudo tar --acls --xattrs --numeric-owner -xzpf /srv/respaldo/respaldo_20261210_193035.tar.gz -C /tmp/restaurar
+admcom10@com10-g08:~$ echo "Código de salida: $?"
+Código de salida: 0
+admcom10@com10-g08:~$ sudo ls -l /tmp/restaurar/srv/datos/grupos/g01/
+total 4
+-rw-rw----+ 1 est.perez g01 5 Dec 10 23:25 informe.txt
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:33:17 -05
+admcom10@com10-g08:~$ sudo diff -r /srv/datos /tmp/restaurar/srv/datos
+admcom10@com10-g08:~$ echo "Código de salida: $?"
+Código de salida: 0
+admcom10@com10-g08:~$ sudo getfacl -p /srv/datos/grupos/g01
+# file: /srv/datos/grupos/g01
+# owner: admcom10
+# group: g01
+# flags: -s-
+user::rwx
+# group::rwx
+# group:docentes:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:docentes:r-x
+default:mask::rwx
+default:other::---
+admcom10@com10-g08:~$ sudo getfacl -p /tmp/restaurar/srv/datos/grupos/g01
+# file: /tmp/restaurar/srv/datos/grupos/g01
+# owner: admcom10
+# group: g01
+# flags: -s-
+user::rwx
+# group::rwx
+# group:docentes:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:docentes:r-x
+default:mask::rwx
+default:other::---
+admcom10@com10-g08:~$ sudo getfacl -p /srv/datos/grupos/g01/informe.txt
+# file: /srv/datos/grupos/g01/informe.txt
+# owner: est.perez
+# group: g01
+user::rw-
+# group::rwx #effective:rw-
+# group:docentes:r-x #effective:r--
+mask::rw-
+other::---
+admcom10@com10-g08:~$ sudo getfacl -p /tmp/restaurar/srv/datos/grupos/g01/informe.txt
+# file: /tmp/restaurar/srv/datos/grupos/g01/informe.txt
+# owner: est.perez
+# group: g01
+user::rw-
+# group::rwx #effective:rw-
+# group:docentes:r-x #effective:r--
+mask::rw-
+other::---
+admcom10@com10-g08:~$ sudo bash -c 'diff -u <(getfacl -c /srv/datos/grupos/g01) <(getfacl -c /tmp/restaurar/srv/datos/grupos/g01)'
+getfacl: Removing leading '/' from absolute path names
+getfacl: Removing leading '/' from absolute path names
+admcom10@com10-g08:~$ echo "Código de salida: $?"
+Código de salida: 0
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:40:03 -05
+admcom10@com10-g08:~$ sudo crontab -l
+0 7 * * 0 /usr/local/sbin/respaldo.sh >> /var/log/respaldo-cron.log 2>&1
+admcom10@com10-g08:~$ sudo systemctl is-active cron
+active

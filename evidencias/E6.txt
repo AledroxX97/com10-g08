@@ -1,0 +1,45 @@
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:13:19 -05
+admcom10@com10-g08:~$ sudo bash /usr/local/sbin/supervision.sh
+admcom10@com10-g08:~$ sudo tail -n 35 /var/log/supervision.log
+   3349 root       0  0.0 kworker/u9:2-writeback
+[6] Unidades fallidas y estado de ssh
+0
+active
+[7] Errores del registro desde el arranque
+3
+[8] Alerta del volumen de datos (crítico: 80 %)
+ALERTA CRITICA: /srv/datos al 86%
+===== 2026-12-11 00:13:23 · com10-g08 =====
+[1] Carga 1-5-15 min (nproc=2)
+0.00 0.00 0.00 1/176 4525
+[2] Memoria available
+2314 MB
+[3] Intercambio usado
+0 MB
+[4] Uso de los sistemas de archivos
+Mounted on    Use%
+/              52%
+/boot          12%
+/boot/efi       2%
+/var/log        6%
+/srv/datos      1%
+/srv/respaldo   1%
+[5] Procesos de mayor CPU
+    PID USER      NI %CPU COMMAND
+   2530 root       0  0.1 kworker/0:0-events
+   1208 root       0  0.0 snapd
+      1 root       0  0.0 systemd
+[6] Unidades fallidas y estado de ssh
+0
+active
+[7] Errores del registro desde el arranque
+3
+[8] Alerta del volumen de datos (crítico: 80 %)
+OK: /srv/datos al 1%
+admcom10@com10-g08:~$ sudo journalctl -p err -b --no-pager | tail -n 10
+dic 10 22:52:07 com10-g08 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+dic 10 22:52:07 com10-g08 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+dic 10 22:52:07 com10-g08 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.

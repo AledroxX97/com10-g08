@@ -1,0 +1,79 @@
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 18:31:38 -05
+admcom10@com10-g08:~$ ls -ld /srv/datos/*
+-rw-------   1 root      root         7168 Nov 21 19:33 /srv/datos/aquota.user
+drwxrwxrwt   2 root      root         4096 Dec 10 23:27 /srv/datos/comun
+drwx-ws--T+  2 doc.lopez estudiantes  4096 Oct 16 22:29 /srv/datos/entregas
+drwxr-xr-x  17 root      root         4096 Oct 16 22:30 /srv/datos/grupos
+drwx------   2 root      root        16384 Oct 16 21:07 /srv/datos/lost+found
+drwxr-s---+  2 doc.lopez estudiantes  4096 Oct 16 22:28 /srv/datos/material
+drwxr-xr-x   5 root      root         4096 Oct 16 22:33 /srv/datos/personal
+admcom10@com10-g08:~$ ls -ld /srv/datos/grupos/*
+drwxrws---+               2 admcom10 g01 4096 Dec 10 23:25 /srv/datos/grupos/g01
+drwxrws---+               2 admcom10 g02 4096 Oct 16 22:30 /srv/datos/grupos/g02
+drwxrws---+               2 admcom10 g03 4096 Oct 16 22:30 /srv/datos/grupos/g03
+drwxrws---+               2 admcom10 g04 4096 Oct 16 22:30 /srv/datos/grupos/g04
+drwxrws---+               2 admcom10 g05 4096 Oct 16 22:30 /srv/datos/grupos/g05
+drwxrws---+               2 admcom10 g06 4096 Oct 16 22:30 /srv/datos/grupos/g06
+drwxrws---+               2 admcom10 g07 4096 Oct 16 22:30 /srv/datos/grupos/g07
+drwxrws---+               2 admcom10 g08 4096 Oct 16 22:30 /srv/datos/grupos/g08
+drwxrws---+               2 admcom10 g09 4096 Oct 16 22:30 /srv/datos/grupos/g09
+drwxrws---+               2 admcom10 g10 4096 Oct 16 22:30 /srv/datos/grupos/g10
+drwxrws---+               2 admcom10 g11 4096 Oct 16 22:30 /srv/datos/grupos/g11
+drwxrws---+               2 admcom10 g12 4096 Oct 16 22:30 /srv/datos/grupos/g12
+drwxrws---+               2 admcom10 g13 4096 Oct 16 22:30 /srv/datos/grupos/g13
+drwxrws---+               2 admcom10 g14 4096 Oct 16 22:30 /srv/datos/grupos/g14
+drwxrws---+               2 admcom10 g15 4096 Oct 16 22:30 /srv/datos/grupos/g15
+admcom10@com10-g08:~$ sudo ls -ld /srv/datos/personal/*
+drwx------ 2 doc.lopez docentes    4096 Oct 16 22:33 /srv/datos/personal/doc.lopez
+drwx------ 2 est.gomez estudiantes 4096 Oct 16 22:33 /srv/datos/personal/est.gomez
+drwx------ 2 est.perez estudiantes 4096 Nov 21 19:12 /srv/datos/personal/est.perez
+admcom10@com10-g08:~$ sudo getfacl -p /srv/datos/grupos/g01 /srv/datos/material /srv/datos/entregas /srv/datos/comun
+# file: /srv/datos/grupos/g01
+# owner: admcom10
+# group: g01
+# flags: -s-
+user::rwx
+group::rwx
+group:docentes:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:docentes:r-x
+default:mask::rwx
+default:other::---
+
+# file: /srv/datos/material
+# owner: doc.lopez
+# group: estudiantes
+# flags: -s-
+user::rwx
+group::r-x
+other::---
+default:user::rwx
+default:group::r-x
+default:other::---
+
+# file: /srv/datos/entregas
+# owner: doc.lopez
+# group: estudiantes
+# flags: -st
+user::rwx
+group::-wx
+other::---
+default:user::rwx
+default:group::---
+default:group:docentes:r-x
+default:mask::r-x
+default:other::---
+
+# file: /srv/datos/comun
+# owner: root
+# group: root
+# flags: --t
+user::rwx
+group::rwx
+other::rwx

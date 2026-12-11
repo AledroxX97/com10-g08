@@ -1,0 +1,97 @@
+C:\Users\aledr>whoami
+aledroxx\aledr
+
+C:\Users\aledr>hostname
+Aledroxx
+
+C:\Users\aledr>echo %date% %time%
+10/12/2026 19:20:21,24
+
+C:\Users\aledr>gpresult /r /scope user
+
+Herramienta de resultados para la Directiva de grupos del
+sistema operativo Microsoft (R) Windows (R) v2.0
+© Microsoft Corporation. Todos los derechos reservados.
+
+Creado el ‎10/‎12/‎2026 a las 19:20:35
+
+RSOP datos para ALEDROXX\aledr en ALEDROXX : modo de inicio de sesión
+----------------------------------------------------------------------
+
+Configuración del sistema operativo: Estación de trabajo independiente
+Versión del sistema operativo:       10.0.22000
+Nombre de sitio:                   n/a
+Perfil móvil:             n/a
+Perfil local:                        C:\Users\aledr
+¿Conectado a un vínculo de baja velocidad?: No
+
+
+CONFIGURACIÓN DE USUARIO
+-------------------------
+
+    Última vez que se aplicó la Directiva de grupo: 10/12/2026 a las 13:53:21
+    Directivas de grupo aplicadas desden/a
+    Umbral del vínculo de baja velocidad de las Directivas de grupo:500 kbps
+    Nombre de dominio:                   ALEDROXX
+    Tipo de dominio:                     <equipo local>
+
+    Objetos de directiva de grupo aplicados
+    ----------------------------------------
+        n/a
+
+    Los objetos GPO siguientes no se aplicaron porque fueron filtrados
+    -------------------------------------------------------------------
+        Directiva de grupo local
+            Filtrar:  No aplicado (vacío)
+
+    El usuario es parte de los siguientes Grupos de seguridad
+    ---------------------------------------------------------
+        Nivel obligatorio alto
+        Todos
+        Cuenta local y miembro del grupo de administradores
+        docker-users
+        Administradores
+        Usuarios
+        NT AUTHORITY\INTERACTIVE
+        INICIO DE SESIÓN EN LA CONSOLA
+        Usuarios autentificados
+        Esta compañía
+        [correo omitido por privacidad]
+        Cuenta local
+        LOCAL
+        Autenticación de cuentas en la nube
+
+C:\Users\aledr>whoami /groups
+
+INFORMACIÓN DE GRUPO
+--------------------
+
+Nombre de grupo                                                  Tipo           SID                                                                                                         Atributos                                           
+================================================================ ============== =========================================================================================================== ========================================================================
+Etiqueta obligatoria\Nivel obligatorio medio                     Etiqueta       S-1-16-8192                                                                                                                                                     
+Todos                                                            Grupo conocido S-1-1-0                                                                                                     Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Cuenta local y miembro del grupo de administradores Grupo conocido S-1-5-114                                                                                                   Grupo usado solo para denegar                       
+Aledroxx\docker-users                                            Alias          [SID omitido por privacidad]                                                               Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+BUILTIN\Administradores                                          Alias          S-1-5-32-544                                                                                                Grupo usado solo para denegar                       
+BUILTIN\Usuarios                                                 Alias          S-1-5-32-545                                                                                                Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\INTERACTIVE                                         Grupo conocido S-1-5-4                                                                                                     Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+INICIO DE SESIÓN EN LA CONSOLA                                   Grupo conocido S-1-2-1                                                                                                     Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Usuarios autentificados                             Grupo conocido S-1-5-11                                                                                                    Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Esta compañía                                       Grupo conocido S-1-5-15                                                                                                    Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+MicrosoftAccount\[correo omitido por privacidad]
+[SID omitido por privacidad] manera predeterminada, Grupo habilitado
+NT AUTHORITY\Cuenta local                                        Grupo conocido S-1-5-113                                                                                                   Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+LOCAL                                                            Grupo conocido S-1-2-0                                                                                                     Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Autenticación de cuentas en la nube                 Grupo conocido S-1-5-64-36                                                                                                 Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+
+C:\Users\aledr>net accounts
+Tiempo antes del cierre forzado:                  Nunca
+Duración mín. de contraseña (días):               0
+Duración máx. de contraseña (días):               42
+Longitud mínima de contraseña:                    0
+Duración del historial de contraseñas:            Ninguna
+Umbral de bloqueo:                                Nunca
+Duración de bloqueo (minutos):                    30
+Ventana de obs. de bloqueo (minutos):             30
+Rol del servidor:                                 ESTACION DE TRABAJO
+Se ha completado el comando correctamente.

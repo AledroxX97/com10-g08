@@ -1,0 +1,98 @@
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:00:33 -05
+admcom10@com10-g08:~$ sudo bash /usr/local/sbin/auditoria.sh
+admcom10@com10-g08:~$ sudo tail -n 30 /var/log/auditoria.log
+========================================
+AUDITORIA DE SEGURIDAD
+Fecha: jue 10 dic 2026 19:00:38 -05
+Servidor: com10-g08
+========================================
+1. Archivos con escritura para otros:
+0
+2. Directorios con escritura para otros sin sticky:
+0
+3. Cuentas adicionales con UID 0:
+0
+4. Directorios de grupos sin setgid:
+0
+========================================
+
+admcom10@com10-g08:~$ sudo touch /srv/datos/auditoria_prueba.txt
+admcom10@com10-g08:~$ sudo chmod 666 /srv/datos/auditoria_prueba.txt
+admcom10@com10-g08:~$ ls -l /srv/datos/auditoria_prueba.txt
+-rw-rw-rw- 1 root root 0 Dec 11 00:01 /srv/datos/auditoria_prueba.txt
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:01:36 -05
+admcom10@com10-g08:~$ sudo bash /usr/local/sbin/auditoria.sh
+admcom10@com10-g08:~$ sudo tail -n 30 /var/log/auditoria.log
+========================================
+AUDITORIA DE SEGURIDAD
+Fecha: jue 10 dic 2026 19:00:38 -05
+Servidor: com10-g08
+========================================
+1. Archivos con escritura para otros:
+0
+2. Directorios con escritura para otros sin sticky:
+0
+3. Cuentas adicionales con UID 0:
+0
+4. Directorios de grupos sin setgid:
+0
+========================================
+
+========================================
+AUDITORIA DE SEGURIDAD
+Fecha: jue 10 dic 2026 19:01:44 -05
+Servidor: com10-g08
+========================================
+1. Archivos con escritura para otros:
+1
+2. Directorios con escritura para otros sin sticky:
+0
+3. Cuentas adicionales con UID 0:
+0
+4. Directorios de grupos sin setgid:
+0
+========================================
+
+admcom10@com10-g08:~$ sudo chmod o-w /srv/datos/auditoria_prueba.txt
+admcom10@com10-g08:~$ ls -l /srv/datos/auditoria_prueba.txt
+-rw-rw-r-- 1 root root 0 Dec 11 00:01 /srv/datos/auditoria_prueba.txt
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 19:02:13 -05
+admcom10@com10-g08:~$ sudo bash /usr/local/sbin/auditoria.sh
+admcom10@com10-g08:~$ sudo tail -n 30 /var/log/auditoria.log
+========================================
+AUDITORIA DE SEGURIDAD
+Fecha: jue 10 dic 2026 19:01:44 -05
+Servidor: com10-g08
+========================================
+1. Archivos con escritura para otros:
+1
+2. Directorios con escritura para otros sin sticky:
+0
+3. Cuentas adicionales con UID 0:
+0
+4. Directorios de grupos sin setgid:
+0
+========================================
+
+========================================
+AUDITORIA DE SEGURIDAD
+Fecha: jue 10 dic 2026 19:02:20 -05
+Servidor: com10-g08
+========================================
+1. Archivos con escritura para otros:
+0
+2. Directorios con escritura para otros sin sticky:
+0
+3. Cuentas adicionales con UID 0:
+0
+4. Directorios de grupos sin setgid:
+0

@@ -1,0 +1,69 @@
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 18:54:24 -05
+admcom10@com10-g08:~$ getent group sudo
+sudo:x:27:admcom10
+admcom10@com10-g08:~$ sudo -l -U admcom10
+User admcom10 may run the following commands on com10-g08:
+    (ALL : ALL) ALL
+admcom10@com10-g08:~$ sudo -l -U est.perez
+User est.perez is not allowed to run sudo on com10-g08.
+admcom10@com10-g08:~$ sudo -l -U est.gomez
+User est.gomez is not allowed to run sudo on com10-g08.
+admcom10@com10-g08:~$ sudo -l -U doc.lopez
+User doc.lopez is not allowed to run sudo on com10-g08.
+admcom10@com10-g08:~$ sudo -l -U svc_respaldo
+User svc_respaldo is not allowed to run sudo on com10-g08.
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 18:55:06 -05
+admcom10@com10-g08:~$ sudo cat /etc/ssh/sshd_config.d/10-seguridad.conf
+PermitRootLogin no
+admcom10@com10-g08:~$ sudo sshd -t
+admcom10@com10-g08:~$ sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'
+permitrootlogin no
+passwordauthentication yes
+admcom10@com10-g08:~$ sudo systemctl is-active ssh
+active
+admcom10@com10-g08:~$ whoami; hostname; TZ=America/Bogota date
+admcom10
+com10-g08
+jue 10 dic 2026 18:55:35 -05
+admcom10@com10-g08:~$ grep -E '^PASS_(MAX_DAYS|MIN_DAYS|WARN_AGE)' /etc/login.defs
+PASS_MAX_DAYS   90
+PASS_MIN_DAYS   0
+PASS_WARN_AGE   7
+admcom10@com10-g08:~$ sudo chage -l admcom10
+Último cambio de contraseña                                     : nov 21, 2026
+La contraseña caduca                                    : feb 19, 2027
+Contraseña inactiva                                     : nunca
+La cuenta caduca                                                : nunca
+Número de días mínimo entre cambio de contraseña                : 0
+Número de días máximo entre cambio de contraseña                : 90
+Número de días de aviso antes de que caduque la contraseña      : 7
+admcom10@com10-g08:~$ sudo chage -l doc.lopez
+Último cambio de contraseña                                     : oct 16, 2026
+La contraseña caduca                                    : ene 14, 2027
+Contraseña inactiva                                     : nunca
+La cuenta caduca                                                : nunca
+Número de días mínimo entre cambio de contraseña                : 0
+Número de días máximo entre cambio de contraseña                : 90
+Número de días de aviso antes de que caduque la contraseña      : 7
+admcom10@com10-g08:~$ sudo chage -l est.perez
+Último cambio de contraseña                                     : oct 16, 2026
+La contraseña caduca                                    : ene 14, 2027
+Contraseña inactiva                                     : nunca
+La cuenta caduca                                                : nunca
+Número de días mínimo entre cambio de contraseña                : 0
+Número de días máximo entre cambio de contraseña                : 90
+Número de días de aviso antes de que caduque la contraseña      : 7
+admcom10@com10-g08:~$ sudo chage -l est.gomez
+Último cambio de contraseña                                     : oct 16, 2026
+La contraseña caduca                                    : ene 14, 2027
+Contraseña inactiva                                     : nunca
+La cuenta caduca                                                : nunca
+Número de días mínimo entre cambio de contraseña                : 0
+Número de días máximo entre cambio de contraseña                : 90
+Número de días de aviso antes de que caduque la contraseña      : 7
